@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento via Pix</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .pix-card {
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .pix-input-container {
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 14px;
+            color: #4a5568;
+            word-break: break-all;
+            margin-bottom: 20px;
+            user-select: all;
+            font-family: monospace;
+        }
+
+        .btn-copy {
+            background-color: #32bcad;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-copy:hover {
+            background-color: #2a9f92;
+        }
+
+        .btn-copy:active {
+            transform: scale(0.98);
+        }
+
+        .toast {
+            display: none;
+            background-color: #2d3748;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: fadeInOut 2s ease-in-out;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; bottom: 20px; }
+            15% { opacity: 1; bottom: 30px; }
+            85% { opacity: 1; bottom: 30px; }
+            100% { opacity: 0; bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pix-card">
+        <h2>Pagamento via Pix</h2>
+        <p>Clique no botão abaixo para copiar a chave Pix e realize o pagamento no aplicativo do seu banco.</p>
+        
+        <!-- Substitua o texto abaixo pela sua chave Pix real -->
+        <div class="pix-input-container" id="pixKey">00020101021126360014br.gov.bcb.pix0114+55819979916635204000053039865802BR5918BARBARA SUZANY MAS6006RECIFE62070503***6304FC63</div>
+
+        <button class="btn-copy" onclick="copiarPix()">Copiar Chave Pix</button>
+    </div>
+
+    <div class="toast" id="toastAviso">✓ Chave Pix copiada com sucesso!</div>
+
+    <script>
+        function copiarPix() {
+            const textoPix = document.getElementById("pixKey").innerText;
+
+            navigator.clipboard.writeText(textoPix).then(() => {
+                const toast = document.getElementById("toastAviso");
+                
+                toast.style.display = "block";
+                
+                setTimeout(() => {
+                    toast.style.display = "none";
+                }, 2000);
+            }).catch(err => {
+                alert("Erro ao copiar a chave. Por favor, selecione e copie manualmente.");
+            });
+        }
+    </script>
+
+</body>
+</html>
+
+
+  
